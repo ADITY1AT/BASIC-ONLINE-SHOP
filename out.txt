@@ -1,0 +1,24 @@
+Start seeding...
+Created admin user: admin@techstore.com
+Fetched 20 products from Fake Store API.
+Created product: Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops
+Created product: Mens Casual Premium Slim Fit T-Shirts 
+Created product: Mens Cotton Jacket
+Created product: Mens Casual Slim Fit
+Created product: John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet
+Created product: Solid Gold Petite Micropave 
+Created product: White Gold Plated Princess
+Created product: Pierced Owl Rose Gold Plated Stainless Steel Double
+Created product: WD 2TB Elements Portable External Hard Drive - USB 3.0 
+Created product: SanDisk SSD PLUS 1TB Internal SSD - SATA III 6 Gb/s
+Created product: Silicon Power 256GB SSD 3D NAND A55 SLC Cache Performance Boost SATA III 2.5
+Created product: WD 4TB Gaming Drive Works with Playstation 4 Portable External Hard Drive
+Created product: Acer SB220Q bi 21.5 inches Full HD (1920 x 1080) IPS Ultra-Thin
+Created product: Samsung 49-Inch CHG90 144Hz Curved Gaming Monitor (LC49HG90DMNXZA) – Super Ultrawide Screen QLED 
+Created product: BIYLACLESEN Women's 3-in-1 Snowboard Jacket Winter Coats
+Created product: Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket
+Created product: Rain Jacket Women Windbreaker Striped Climbing Raincoats
+Created product: MBJ Women's Solid Short Sleeve Boat Neck V 
+Created product: Opna Women's Short Sleeve Moisture
+Created product: DANVOUY Womens T Shirt Casual Cotton Short
+Seeding finished successfully!

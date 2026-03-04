@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  password_hash String
+  role          String    @default("customer")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  carts         Cart[]
+  orders        Order[]
+}
+
+model Product {
+  id             String     @id @default(uuid())
+  title          String
+  description    String?
+  price          Float
+  stock_quantity Int        @default(0)
+  category       String
+  image_url      String?
+  cartItems      CartItem[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+model Cart {
+  id        String     @id @default(uuid())
+  user_id   String     @unique
+  user      User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id         String   @id @default(uuid())
+  cart_id    String
+  cart       Cart     @relation(fields: [cart_id], references: [id], onDelete: Cascade)
+  product_id String
+  product    Product  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  quantity   Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  @@unique([cart_id, product_id])
+}
+
+model Order {
+  id               String   @id @default(uuid())
+  user_id          String
+  user             User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  total_amount     Float
+  shipping_address String?
+  status           String   @default("Pending") // Pending, Shipped, Delivered, Paid
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
