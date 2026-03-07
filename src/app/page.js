@@ -1,30 +1,27 @@
-import prisma from '@/lib/prisma';
 import ProductCard from '@/components/ProductCard';
 import { ShieldCheck, Truck, Headphones } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/Animations';
 import { Search } from 'lucide-react';
 
-
+async function getElectronics() {
+  const res = await fetch('https://fakestoreapi.com/products/category/electronics', { next: { revalidate: 3600 } });
+  if (!res.ok) return [];
+  return res.json();
+}
 
 export default async function Home() {
-  const products = await prisma.product.findMany({
-    where: {
-      category: {
-        equals: 'electronics'
-      }
-    },
-    // Map the database format to match what the component expects
-  }).then(res => res.map(p => ({
+  const rawProducts = await getElectronics();
+
+  const products = rawProducts.map(p => ({
     id: p.id,
     title: p.title,
     price: p.price,
     description: p.description,
     category: p.category,
-    image: p.image_url,
-    rating: { rate: 4.5, count: p.stock_quantity }
-  })));
+    image: p.image,
+    rating: p.rating || { rate: 4.5, count: 100 }
+  }));
 
   // Sort by rating to simulate "bestsellers" and take top 4
   const bestSellers = [...products]

@@ -1,30 +1,32 @@
-import prisma from '@/lib/prisma';
 import Image from 'next/image';
 import { Star, Truck, ShieldCheck, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import AddToCartButton from '@/components/AddToCartButton';
 
+async function getProduct(id) {
+    const res = await fetch(`https://fakestoreapi.com/products/${id}`, { next: { revalidate: 3600 } });
+    if (!res.ok) return null;
+    return res.json();
+}
+
 // Next.js params for App Router
 export default async function ProductDetailPage({ params }) {
     const { id } = await params;
 
-    // Find the product directly using Prisma
-    const dbProduct = await prisma.product.findUnique({
-        where: { id: id }
-    });
+    const rawProduct = await getProduct(id);
 
-    if (!dbProduct) {
+    if (!rawProduct) {
         return <div className="text-center py-20 text-zinc-400">Product not found.</div>;
     }
 
     const product = {
-        id: dbProduct.id,
-        title: dbProduct.title,
-        price: dbProduct.price,
-        description: dbProduct.description,
-        category: dbProduct.category,
-        image: dbProduct.image_url,
-        rating: { rate: 4.5, count: dbProduct.stock_quantity }
+        id: rawProduct.id,
+        title: rawProduct.title,
+        price: rawProduct.price,
+        description: rawProduct.description,
+        category: rawProduct.category,
+        image: rawProduct.image,
+        rating: rawProduct.rating || { rate: 4.5, count: 100 }
     };
 
     return (

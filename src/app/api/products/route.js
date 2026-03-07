@@ -1,38 +1,23 @@
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
 
 export async function GET(request) {
     try {
         const { searchParams } = new URL(request.url);
         const limit = searchParams.get('limit');
         const category = searchParams.get('category');
-        // Fake store API supports ?limit=N
 
-        let products;
-        let queryOptions = {};
-
+        let url = 'https://fakestoreapi.com/products';
         if (category) {
-            queryOptions.where = { category: { equals: category } };
+            url = `https://fakestoreapi.com/products/category/${category}`;
         }
-
         if (limit) {
-            queryOptions.take = parseInt(limit, 10);
+            url += `?limit=${limit}`;
         }
 
-        products = await prisma.product.findMany(queryOptions);
+        const res = await fetch(url, { next: { revalidate: 3600 } });
+        const products = await res.json();
 
-        // Convert to exactly match FakeStore API structure to minimize frontend changes initially
-        const formattedProducts = products.map(p => ({
-            id: p.id,
-            title: p.title,
-            price: p.price,
-            description: p.description,
-            category: p.category,
-            image: p.image_url,
-            rating: { rate: 4.5, count: p.stock_quantity } // Fake ratings since faker DB doesn't have it
-        }));
-
-        return NextResponse.json(formattedProducts);
+        return NextResponse.json(products);
     } catch (error) {
         return NextResponse.json({ error: 'Failed to fetch products' }, { status: 500 });
     }
